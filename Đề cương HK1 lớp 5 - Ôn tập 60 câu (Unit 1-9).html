@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập HK1 – Tiếng Anh lớp 5 (Unit 1-9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12301f; --ink-soft:#3f5548; --paper:#eef3ec; --card:#ffffff;
+    --amber:#c8871a; --amber-deep:#a86e10; --pick:#fff4dc;
+    --good:#1f7a4d; --good-bg:#e3f3e8; --bad:#b23b2e; --bad-bg:#fbe7e3;
+    --line:rgba(18,48,31,0.16);
+    --serif:'Fraunces', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); min-height:100vh; display:flex; justify-content:center; padding:28px 16px 60px; line-height:1.55;}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px); background-size:100% 120px;}
+  .wrap{position:relative; z-index:1; width:100%; max-width:640px;}
+  header.top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:4px;}
+  h1{font-family:var(--serif); font-size:21px; font-weight:600; margin:0; letter-spacing:-0.01em;}
+  .tag{font-size:13px; color:var(--ink-soft); white-space:nowrap;}
+  .sub{font-size:13px; color:var(--ink-soft); margin-bottom:14px;}
+  .track{height:6px; background:rgba(18,48,31,.12); border-radius:3px; overflow:hidden; margin-bottom:26px;}
+  .fill{height:100%; background:var(--amber); width:0%; transition:width .3s ease;}
+
+  .card{background:var(--card); border:2px solid var(--ink); border-radius:6px; padding:28px 26px;}
+  .qmeta{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); margin-bottom:14px;}
+  .sec{border:1px solid var(--ink); border-radius:999px; padding:3px 12px; font-weight:600; font-size:12px; color:var(--ink);}
+  .instr{font-size:13.5px; color:var(--ink-soft); margin-bottom:8px;}
+  .passage{background:#f6f9f5; border-left:3px solid var(--amber); padding:12px 14px; border-radius:0 5px 5px 0; margin-bottom:16px; font-size:16px; line-height:1.7;}
+  .passage b{font-family:var(--serif);}
+  .question{font-family:var(--serif); font-size:22px; font-weight:600; line-height:1.4; margin:0 0 20px;}
+  .choices{display:flex; flex-direction:column; gap:10px;}
+  .choice{display:flex; gap:12px; align-items:baseline; text-align:left; background:var(--card); border:1.5px solid var(--ink); border-radius:5px; padding:13px 16px; font-family:var(--sans); font-size:17px; color:var(--ink); cursor:pointer; transition:background .15s ease;}
+  .choice .l{font-weight:700; color:var(--amber-deep);}
+  .choice:hover:not(:disabled){background:#f1ede1;} .choice:disabled{cursor:default;}
+  .choice.correct{background:var(--good-bg); border-color:var(--good); color:var(--good); font-weight:600;}
+  .choice.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad); font-weight:600;}
+  .yn{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .yn .choice{justify-content:center; font-size:20px; font-weight:700; padding:16px;}
+
+  /* sắp xếp từ */
+  .slot{min-height:62px; border:2px dashed var(--ink-soft); border-radius:6px; padding:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#fbfaf3; margin-bottom:12px;}
+  .slot .hint{color:var(--ink-soft); font-size:14px;}
+  .bank{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; min-height:46px;}
+  .chip{font-family:var(--sans); font-size:17px; font-weight:600; padding:9px 14px; border:1.5px solid var(--ink); border-radius:6px; background:var(--card); color:var(--ink); cursor:pointer;}
+  .chip:hover:not(:disabled){background:#f1ede1;} .chip:disabled{cursor:default; opacity:.9;}
+  .chip.in{background:var(--pick); border-color:var(--amber-deep);}
+  .chip.used{visibility:hidden;}
+  .row2{display:grid; grid-template-columns:1fr 1.4fr; gap:10px;}
+  .btn{font-family:var(--sans); font-weight:700; font-size:15px; padding:13px; border-radius:5px; cursor:pointer; border:1.5px solid var(--ink); background:var(--card); color:var(--ink);}
+  .btn:hover:not(:disabled){background:#f1ede1;} .btn:disabled{opacity:.4; cursor:default;}
+  .btn.dark{background:var(--ink); color:var(--paper);} .btn.dark:hover:not(:disabled){background:#0b2014;}
+
+  .fb{margin-top:20px; padding-top:16px; border-top:1px dashed var(--line);}
+  .fb .v{font-weight:700; font-size:16px; margin-bottom:6px;} .fb .v.good{color:var(--good);} .fb .v.bad{color:var(--bad);}
+  .fb .m{font-size:16px;} .fb .e{font-size:14px; color:var(--ink-soft); font-style:italic; margin-top:5px;}
+  .nextbtn{margin-top:18px; width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:13px; background:var(--amber); color:#2a1c02; border:none; border-radius:5px; cursor:pointer;}
+  .nextbtn:hover{background:var(--amber-deep); color:#fff;}
+
+  .res h2{font-family:var(--serif); font-size:28px; margin:0 0 4px;}
+  .big{font-family:var(--serif); font-size:54px; font-weight:700; color:var(--amber-deep); margin:10px 0 2px;}
+  .subs{color:var(--ink-soft); font-size:14px; margin-bottom:20px;}
+  .grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:18px;}
+  .gbox{border:1.5px solid var(--ink); border-radius:5px; padding:9px 4px; text-align:center;}
+  .gbox .n{font-family:var(--serif); font-size:19px; font-weight:700;} .gbox .l{font-size:11.5px; color:var(--ink-soft);}
+  .rtitle{font-family:var(--serif); font-size:18px; margin:16px 0 10px;}
+  .wl{list-style:none; padding:0; margin:0 0 18px; display:flex; flex-direction:column; gap:10px;}
+  .wl li{border-left:3px solid var(--bad); padding:9px 14px; background:var(--bad-bg); border-radius:0 4px 4px 0; font-size:14px;}
+  .wl li.ok{border-left-color:var(--good); background:var(--good-bg);}
+  .wl .mine{color:var(--bad);} .wl .right{color:var(--good); font-weight:600;} .wl .why{color:var(--ink-soft); font-style:italic; margin-top:3px;}
+  .okmsg{color:var(--good); margin:6px 0 16px; font-size:14px;}
+  .linkbtn{background:none; border:none; color:var(--amber-deep); font-weight:700; font-size:14px; cursor:pointer; padding:0; margin-bottom:12px; text-decoration:underline;}
+  .restart{width:100%; font-family:var(--sans); font-weight:700; font-size:15px; padding:14px; background:var(--ink); color:var(--paper); border:none; border-radius:5px; cursor:pointer; margin-top:6px;}
+
+  @media (max-width:520px){
+    .card{padding:22px 16px;} h1{font-size:19px;} .question{font-size:20px;} .big{font-size:44px;}
+    .grid{grid-template-columns:repeat(3,1fr);} .choice{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>Ôn tập HK1 – Tiếng Anh lớp 5</h1><span class="tag" id="tag">Câu 1 / 60</span></header>
+  <div class="sub">Theo đề cương ôn tập học kì I (Unit 1-9) · 60 câu · có giải thích sau mỗi câu</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div id="view"></div>
+</div>
+
+<script>
+/* t: "mc" (chọn 1 trong 4; o[0] là đáp án đúng, được xáo trộn khi làm), "order" (sắp xếp từ), "yn" (Yes/No sau bài đọc)
+   u: Unit · s: dạng bài · e: giải thích */
+const SEC = {
+  odd:  {name:"Odd one out", instr:"Chọn từ khác loại với các từ còn lại."},
+  qa:   {name:"Questions & answers", instr:"Chọn câu trả lời đúng nhất."},
+  gram: {name:"Circle the best answer", instr:"Chọn đáp án đúng nhất để hoàn thành câu."},
+  order:{name:"Put the words in order", instr:"Bấm vào các từ để xếp thành câu hoàn chỉnh."},
+  read: {name:"Read and write Yes / No", instr:"Đọc đoạn văn rồi chọn Yes hoặc No."}
+};
+const PASS = {
+  p1: "<b>Kate</b><br>My name is Kate. I'm from Bright Town, Australia. My town is small and quiet. It has a large and beautiful lake. My home is near my school. I live with my family. Cindy and Peter are my best friends. We go to the same school. I like my hometown very much.",
+  p2: "<b>Nam</b><br>Nam is a pupil in Class 5B. He lives in a flat in the city. His address is 25 Tran Phu Street. Nam's favourite school activity is solving maths problems because he thinks it is interesting. At the weekend, he often rides his bike. Yesterday, Nam and his friends were at the aquarium. They watched the fish."
+};
+const Q = [
+/* ===== ODD ONE OUT (1-8) ===== */
+{t:"mc",u:3,s:"odd",q:"Which word is different?",o:["Friendly","Australian","Malaysian","Japanese"],e:"Australian, Malaysian, Japanese là quốc tịch; friendly là tính từ chỉ tính cách."},
+{t:"mc",u:2,s:"odd",q:"Which word is different?",o:["Pencil","House","Flat","Building"],e:"House, flat, building là nơi ở / tòa nhà; pencil là đồ dùng học tập."},
+{t:"mc",u:5,s:"odd",q:"Which word is different?",o:["Aquarium","Firefighter","Reporter","Architect"],e:"Firefighter, reporter, architect là nghề nghiệp; aquarium là thủy cung (địa điểm)."},
+{t:"mc",u:4,s:"odd",q:"Which word is different?",o:["Useful","Always","Usually","Often"],e:"Always, usually, often là trạng từ chỉ tần suất; useful là tính từ."},
+{t:"mc",u:7,s:"odd",q:"Which one is different?",o:["School bag","Playing games","Reading books","Doing projects"],e:"Playing games, reading books, doing projects là hoạt động ở trường; school bag là đồ vật."},
+{t:"mc",u:3,s:"odd",q:"Which word is different?",o:["Australia","Australian","Malaysian","Japanese"],e:"Australia là tên nước; các từ còn lại là quốc tịch."},
+{t:"mc",u:9,s:"odd",q:"Which word is different?",o:["Glue stick","Theatre","Aquarium","Campsite"],e:"Theatre, aquarium, campsite là địa điểm; glue stick là đồ dùng học tập."},
+{t:"mc",u:8,s:"odd",q:"Which word is different?",o:["Clock","Under","Beside","Above"],e:"Under, beside, above là giới từ chỉ vị trí; clock là đồ vật."},
+/* ===== QUESTIONS & ANSWERS (9-30) ===== */
+{t:"mc",u:1,s:"qa",q:"Can you tell me about yourself?",o:["I'm in Class 5A. I live in the city.","It's table tennis.","He's friendly.","Go upstairs."],e:"Giới thiệu bản thân: I'm in Class 5A. I live in the city."},
+{t:"mc",u:1,s:"qa",q:"What's your favourite animal?",o:["It's a dolphin.","It's pink.","I live in the city.","I'm in Class 5B."],e:"Con vật yêu thích: It's a dolphin. (It's pink là màu sắc.)"},
+{t:"mc",u:2,s:"qa",q:"Do you live in this flat?",o:["Yes, I do.","Yes, I am.","It's 116 Hoa Binh Street.","No, I wasn't."],e:"Câu hỏi Do you...? → trả lời Yes, I do. / No, I don't."},
+{t:"mc",u:2,s:"qa",q:"What's your address?",o:["It's 116 Hoa Binh Street.","Yes, I do.","I'm in Class 5A.","It's a tower."],e:"Hỏi địa chỉ: It's + số nhà + tên đường."},
+{t:"mc",u:3,s:"qa",q:"Yuki is from Japan. What nationality is she?",o:["She's Japanese.","She's Japan.","She's Chinese.","She's friendly."],e:"Quốc tịch của người Nhật là Japanese."},
+{t:"mc",u:3,s:"qa",q:"What's he like?",o:["He's friendly.","He's Australian.","He's in Class 5A.","He likes football."],e:"What's he like? hỏi về tính cách: He's friendly / helpful / clever / active."},
+{t:"mc",u:4,s:"qa",q:"What do you like doing in your free time?",o:["I like playing the violin.","I usually ride my bike.","I live in the city.","It's pink."],e:"Sở thích: I like + V-ing."},
+{t:"mc",u:4,s:"qa",q:"What do you do at the weekend?",o:["I usually ride my bike.","I like watering the flowers.","I'd like to be a teacher.","Yes, I do."],e:"Hỏi hoạt động cuối tuần: I + trạng từ tần suất + động từ."},
+{t:"mc",u:5,s:"qa",q:"What would you like to be in the future?",o:["I'd like to be a firefighter.","I like playing games.","I'm in Class 5A.","I usually ride my bike."],e:"Nghề nghiệp tương lai: I'd like to be a/an + nghề."},
+{t:"mc",u:5,s:"qa",q:"Why would you like to be a teacher?",o:["Because I'd like to teach children.","Because I like pink.","Because it's on the second floor.","Because I live in the city."],e:"Trả lời Why: Because I'd like to + hành động (teach children)."},
+{t:"mc",u:6,s:"qa",q:"Where's the music room?",o:["It's on the third floor.","I'd like to be a reporter.","It's Mary's.","They're beside the book."],e:"Hỏi vị trí phòng: It's on the + số tầng."},
+{t:"mc",u:6,s:"qa",q:"Could you tell me the way to the computer room, please?",o:["Go along the corridor and turn left.","Because it's fun.","It's Mary's.","Yes, I do."],e:"Chỉ đường: Go along the corridor and turn left."},
+{t:"mc",u:7,s:"qa",q:"What school activity does he like?",o:["He likes doing projects.","He's friendly.","Because he thinks it's fun.","It's on the second floor."],e:"What school activity does he like? → He likes + V-ing."},
+{t:"mc",u:7,s:"qa",q:"Why does she like playing games?",o:["Because she thinks it's fun.","She likes doing projects.","She's Chinese.","It's beside the book."],e:"Why...? → Because she thinks it's + tính từ (fun)."},
+{t:"mc",u:8,s:"qa",q:"Where are the pencils?",o:["They're beside the book.","It's Mary's.","He likes doing projects.","I'm in Class 5A."],e:"Hỏi vị trí đồ vật số nhiều: They're + vị trí."},
+{t:"mc",u:8,s:"qa",q:"Whose glue stick is this?",o:["It's Mary's.","They're beside the book.","Yes, it is.","It's on the third floor."],e:"Whose...? hỏi đồ vật của ai: It's + tên's."},
+{t:"mc",u:9,s:"qa",q:"Were you at the theatre yesterday?",o:["Yes, we were.","Yes, we did.","Yes, we are.","No, we don't."],e:"Were you...? → Yes, we were. / No, we weren't."},
+{t:"mc",u:9,s:"qa",q:"What did you do yesterday?",o:["We listened to music.","We like listening to music.","We are at the funfair.","We were friendly."],e:"Hỏi việc đã làm hôm qua: We + động từ quá khứ (listened to music)."},
+{t:"mc",u:3,s:"qa",q:"Tom is from Britain. What nationality is he?",o:["He's British.","He's Britain.","He's friendly.","He's in Class 5A."],e:"Quốc tịch của người Anh là British."},
+{t:"mc",u:6,s:"qa",q:"Where's the library?",o:["It's on the ground floor.","They're under the window.","It's Minh's.","I usually ride my bike."],e:"Hỏi vị trí phòng: It's on the + tầng (ground floor = tầng trệt)."},
+{t:"mc",u:2,s:"qa",q:"Do you live in that house?",o:["No, I don't.","No, I'm not.","No, I wasn't.","No, it isn't."],e:"Do you...? → No, I don't."},
+{t:"mc",u:7,s:"qa",q:"Why do you like reading books?",o:["Because I think it's interesting.","I like doing projects.","It's on the second floor.","They're beside the book."],e:"Why...? → Because I think it's + tính từ (interesting)."},
+/* ===== CIRCLE THE BEST ANSWER (31-44) ===== */
+{t:"mc",u:3,s:"gram",q:"What nationality ______ your friend? – She's Australian.",o:["is","do","does","are"],e:"your friend là ngôi thứ ba số ít → What nationality is...?"},
+{t:"mc",u:4,s:"gram",q:"I like ______ the violin.",o:["playing","play","plays","played"],e:"like + V-ing."},
+{t:"mc",u:6,s:"gram",q:"______ you tell me the way to the library, please?",o:["Could","Are","Do","Does"],e:"Lời nhờ lịch sự: Could you tell me the way to...?"},
+{t:"mc",u:5,s:"gram",q:"What would you like to ______ in the future? – I'd like to be a writer.",o:["be","do","work","have"],e:"What would you like to be...? = Bạn muốn trở thành gì?"},
+{t:"mc",u:7,s:"gram",q:"What school activity does she like? – She likes ______ projects.",o:["doing","do","does","did"],e:"likes + V-ing: doing projects."},
+{t:"mc",u:9,s:"gram",q:"Where ______ you yesterday? – I was at the theatre.",o:["were","are","was","do"],e:"yesterday → quá khứ; chủ ngữ you đi với were."},
+{t:"mc",u:1,s:"gram",q:"What's your favourite ______? – It's pink.",o:["colour","sport","animal","food"],e:"pink (màu hồng) là một màu sắc → favourite colour."},
+{t:"mc",u:8,s:"gram",q:"The pencils are ______ the book and the school bag.",o:["between","under","above","beside"],e:"between A and B = ở giữa A và B."},
+{t:"mc",u:4,s:"gram",q:"What do you do at the weekend? – I usually ______ my bike.",o:["ride","rides","riding","rode"],e:"Chủ ngữ I + trạng từ tần suất → động từ nguyên mẫu: ride."},
+{t:"mc",u:9,s:"gram",q:"What did you do yesterday? – I ______ to music.",o:["listened","listen","listens","listening"],e:"yesterday → quá khứ đơn: listened."},
+{t:"mc",u:9,s:"gram",q:"Were you at the aquarium yesterday? – No, I ______.",o:["wasn't","weren't","didn't","don't"],e:"Were you...? trả lời bằng I was / I wasn't."},
+{t:"mc",u:6,s:"gram",q:"The art room is ______ the second floor.",o:["on","in","at","under"],e:"Nói về tầng: on the second floor."},
+{t:"mc",u:4,s:"gram",q:"What ______ your brother do at the weekend? – He often goes for a walk.",o:["does","do","is","did"],e:"your brother là ngôi thứ ba số ít → What does your brother do...?"},
+{t:"mc",u:7,s:"gram",q:"Why does he like playing games? – Because he thinks it's ______.",o:["fun","friendly","Japanese","upstairs"],e:"Sau thinks it's cần tính từ chỉ cảm nghĩ: fun, interesting, useful..."},
+/* ===== PUT THE WORDS IN ORDER (45-52) ===== */
+{t:"order",u:1,s:"order",w:["yourself","you","about","can","me","tell","?"],acc:["can you tell me about yourself ?"],ans:"Can you tell me about yourself?",e:"Can you tell me about yourself? = Bạn có thể nói về bản thân không?"},
+{t:"order",u:3,s:"order",w:["from","is","he","Where","?"],acc:["where is he from ?"],ans:"Where is he from?",e:"Where is he from? = Anh ấy đến từ đâu?"},
+{t:"order",u:9,s:"order",w:["Hoan Kiem","Did","go","Lake","to","you","?"],acc:["did you go to hoan kiem lake ?"],ans:"Did you go to Hoan Kiem Lake?",e:"Did you go to...? = Bạn đã đi đến... phải không?"},
+{t:"order",u:6,s:"order",w:["computer room","is","Where","?","the"],acc:["where is the computer room ?"],ans:"Where is the computer room?",e:"Where is the + phòng? = Phòng ... ở đâu?"},
+{t:"order",u:6,s:"order",w:["second","It","floor","is","the","on","."],acc:["it is on the second floor ."],ans:"It is on the second floor.",e:"It is on the second floor. = Nó ở trên tầng hai."},
+{t:"order",u:4,s:"order",w:["What","do","you","like","doing","in","your","free","time","?"],acc:["what do you like doing in your free time ?"],ans:"What do you like doing in your free time?",e:"What do you like doing in your free time? = Bạn thích làm gì vào thời gian rảnh?"},
+{t:"order",u:9,s:"order",w:["at","Were","yesterday","you","the","park","?"],acc:["were you at the park yesterday ?"],ans:"Were you at the park yesterday?",e:"Were you at the park yesterday? = Hôm qua bạn ở công viên phải không?"},
+{t:"order",u:9,s:"order",w:["family","farm","My","went","weekend","last","to","the","."],acc:["my family went to the farm last weekend .","last weekend my family went to the farm ."],ans:"My family went to the farm last weekend.",e:"My family went to the farm last weekend. = Cuối tuần trước gia đình mình đã đến nông trại."},
+/* ===== READ AND WRITE YES / NO (53-60) ===== */
+{t:"yn",u:3,s:"read",p:"p1",q:"Kate lives in Australia.",ans:"Yes",e:"Đoạn văn: I'm from Bright Town, Australia."},
+{t:"yn",u:3,s:"read",p:"p1",q:"Her town has a large river.",ans:"No",e:"Thị trấn có một cái hồ lớn (a large and beautiful lake), không phải sông."},
+{t:"yn",u:3,s:"read",p:"p1",q:"Her home is near the school.",ans:"Yes",e:"Đoạn văn: My home is near my school."},
+{t:"yn",u:3,s:"read",p:"p1",q:"Her hometown is big and busy.",ans:"No",e:"Thị trấn nhỏ và yên tĩnh (small and quiet)."},
+{t:"yn",u:3,s:"read",p:"p1",q:"She likes her hometown very much.",ans:"Yes",e:"Đoạn văn: I like my hometown very much."},
+{t:"yn",u:2,s:"read",p:"p2",q:"Nam lives in a house in the countryside.",ans:"No",e:"Nam sống trong một căn hộ (flat) ở thành phố (city)."},
+{t:"yn",u:7,s:"read",p:"p2",q:"Nam likes solving maths problems.",ans:"Yes",e:"Hoạt động yêu thích ở trường của Nam là giải toán (solving maths problems)."},
+{t:"yn",u:4,s:"read",p:"p2",q:"At the weekend, Nam often goes for a walk.",ans:"No",e:"Cuối tuần Nam thường đạp xe (rides his bike)."}
+];
+
+/* ================= LOGIC ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const LET = ["A","B","C","D"];
+const normSent = s => String(s).toLowerCase().replace(/\s+/g," ").trim();
+const TOTAL = Q.length;
+let cur = 0, score = 0, results = [], answered = false, placed = [], bank = [];
+
+function startQuiz(){ cur = 0; score = 0; results = []; Q.forEach(q => { if(q.t==="mc") q.opts = shuffle(q.o); }); renderQuestion(); }
+
+function renderQuestion(){
+  answered = false; placed = [];
+  const q = Q[cur], sec = SEC[q.s];
+  $("tag").textContent = "Câu " + (cur+1) + " / " + TOTAL;
+  $("fill").style.width = (cur/TOTAL*100) + "%";
+  let h = `<div class="card"><div class="qmeta"><span class="sec">${sec.name}</span><span>Unit ${q.u}</span></div><div class="instr">${sec.instr}</div>`;
+  if(q.p) h += `<div class="passage">${PASS[q.p]}</div>`;
+  if(q.t==="mc"){
+    h += `<p class="question">${esc(q.q)}</p><div class="choices">` +
+      q.opts.map((o,k)=>`<button class="choice" data-k="${k}"><span class="l">${LET[k]}.</span><span>${esc(o)}</span></button>`).join("") + `</div>`;
+  } else if(q.t==="yn"){
+    h += `<p class="question">${esc(q.q)}</p><div class="yn"><button class="choice" data-yn="Yes">Yes</button><button class="choice" data-yn="No">No</button></div>`;
+  } else {
+    bank = shuffle(q.w.map((w,i)=>({w,i})));
+    h += `<p class="question" style="font-size:16px;font-weight:500;color:var(--ink-soft)">Sắp xếp các từ thành câu đúng:</p>
+      <div class="slot" id="slot"></div><div class="bank" id="bank"></div>
+      <div class="row2"><button class="btn" id="clear">Xóa làm lại</button><button class="btn dark" id="check" disabled>Kiểm tra</button></div>`;
+  }
+  h += `<div id="fb"></div></div>`;
+  $("view").innerHTML = h;
+
+  if(q.t==="mc") document.querySelectorAll(".choice").forEach(b => b.onclick = () => answerMC(+b.dataset.k));
+  else if(q.t==="yn") document.querySelectorAll(".choice").forEach(b => b.onclick = () => answerYN(b.dataset.yn));
+  else { drawOrder(); $("clear").onclick = () => { if(answered) return; placed = []; drawOrder(); }; $("check").onclick = checkOrder; }
+}
+
+function showFb(ok, correctText, q, given){
+  results.push({q, ok, given});
+  if(ok) score++;
+  $("fb").innerHTML = `<div class="fb"><div class="v ${ok?'good':'bad'}">${ok?'Chính xác! 🎉':'Chưa đúng, thử lại ở lần sau nhé.'}</div>
+    <div class="m">Đáp án đúng: <b>${esc(correctText)}</b></div><div class="e">${esc(q.e)}</div></div>
+    <button class="nextbtn" id="nx">${cur===TOTAL-1?'Xem kết quả':'Câu tiếp theo'}</button>`;
+  $("nx").onclick = () => { if(cur===TOTAL-1) renderResults(); else { cur++; renderQuestion(); } };
+}
+
+function answerMC(k){
+  if(answered) return; answered = true;
+  const q = Q[cur], ok = q.opts[k]===q.o[0];
+  document.querySelectorAll(".choice").forEach((b,n)=>{ b.disabled = true;
+    if(q.opts[n]===q.o[0]) b.classList.add("correct"); else if(n===k) b.classList.add("wrong"); });
+  showFb(ok, q.o[0], q, q.opts[k]);
+}
+function answerYN(v){
+  if(answered) return; answered = true;
+  const q = Q[cur], ok = v===q.ans;
+  document.querySelectorAll(".choice").forEach(b=>{ b.disabled = true;
+    if(b.dataset.yn===q.ans) b.classList.add("correct"); else if(b.dataset.yn===v) b.classList.add("wrong"); });
+  showFb(ok, q.ans, q, v);
+}
+
+function sentOf(ids){ return ids.map(i => Q[cur].w[i]).join(" ").replace(/\s+([?.!])/g,"$1"); }
+function drawOrder(){
+  const q = Q[cur];
+  $("slot").innerHTML = placed.length ? placed.map(i=>`<button class="chip in" data-i="${i}">${esc(q.w[i])}</button>`).join("") : `<span class="hint">Bấm vào các từ bên dưới để xếp câu</span>`;
+  $("bank").innerHTML = bank.map(b=>`<button class="chip ${placed.includes(b.i)?'used':''}" data-i="${b.i}">${esc(b.w)}</button>`).join("");
+  document.querySelectorAll("#bank .chip").forEach(c => c.onclick = () => { if(answered) return; const i=+c.dataset.i; if(!placed.includes(i)){ placed.push(i); drawOrder(); } });
+  document.querySelectorAll("#slot .chip").forEach(c => c.onclick = () => { if(answered) return; placed = placed.filter(x => x!==+c.dataset.i); drawOrder(); });
+  $("check").disabled = placed.length !== q.w.length;
+}
+function checkOrder(){
+  if(answered) return; answered = true;
+  const q = Q[cur];
+  const mine = placed.map(i=>q.w[i]).join(" ");
+  const ok = q.acc.map(normSent).includes(normSent(mine));
+  document.querySelectorAll(".chip").forEach(c => c.disabled = true);
+  $("check").disabled = true; $("clear").disabled = true;
+  showFb(ok, q.ans, q, sentOf(placed));
+}
+
+function renderResults(){
+  $("fill").style.width = "100%"; $("tag").textContent = "Kết quả";
+  const byUnit = {}; results.forEach(r => { const u = r.q.u; byUnit[u] = byUnit[u] || {ok:0,n:0}; byUnit[u].n++; if(r.ok) byUnit[u].ok++; });
+  const wrong = results.filter(r=>!r.ok);
+  let h = `<div class="card res"><h2>Hoàn thành!</h2><div class="big">${score}/${TOTAL}</div>
+    <div class="subs">Đúng ${Math.round(score/TOTAL*100)}% · Điểm thang 10: <b>${(score/TOTAL*10).toFixed(1).replace(/\.0$/,"")}</b></div>
+    <div class="grid">` + Object.keys(byUnit).sort((a,b)=>a-b).map(u=>`<div class="gbox"><div class="n">${byUnit[u].ok}/${byUnit[u].n}</div><div class="l">Unit ${u}</div></div>`).join("") + `</div>`;
+  if(!wrong.length) h += `<div class="okmsg">Xuất sắc! Không có câu nào sai.</div>`;
+  else h += `<h3 class="rtitle">Các câu cần xem lại (${wrong.length})</h3><ul class="wl">` + wrong.map(itemHtml).join("") + `</ul>`;
+  h += `<button class="linkbtn" id="showAll">Xem đáp án của tất cả 60 câu</button><div id="allBox"></div>
+    <button class="restart" id="again">Làm lại từ đầu</button></div>`;
+  $("view").innerHTML = h;
+  $("showAll").onclick = () => { $("allBox").innerHTML = `<ul class="wl">` + results.map(itemHtml).join("") + `</ul>`; $("showAll").style.display = "none"; };
+  $("again").onclick = () => { startQuiz(); window.scrollTo({top:0}); };
+  window.scrollTo({top:0});
+}
+function itemHtml(r){
+  const q = r.q, idx = Q.indexOf(q) + 1;
+  const title = q.t==="order" ? `Câu ${idx}: ${esc(q.w.join(" / "))}` : `Câu ${idx}: ${esc(q.q)}`;
+  const right = q.t==="mc" ? q.o[0] : q.ans;
+  return `<li class="${r.ok?'ok':''}"><div><b>${title}</b></div>` +
+    (r.ok ? "" : `<div class="mine">Bạn chọn/xếp: ${esc(r.given)}</div>`) +
+    `<div class="right">Đáp án đúng: ${esc(right)}</div><div class="why">${esc(q.e)}</div></li>`;
+}
+
+startQuiz();
+</script>
+</body>
+</html>
